@@ -1,0 +1,8 @@
+MIX05 research code
+The source code in this distribution is licensed under Apache-2.0.
+No model weights, tokenizer, Apple libraries or precompiled native executables are included.
+The optional download is Qwen/Qwen2.5-3B-Instruct at revision aa8e72537993ba99e69dfaafa59ed015b17504d1.
+The model is subject to the separate Qwen Research License Agreement.
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
+https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE
+The Apple and Qwen names identify the tested hardware and model. No endorsement is implied.
