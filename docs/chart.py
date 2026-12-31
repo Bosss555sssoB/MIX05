@@ -22,6 +22,9 @@ parts.append('<path d="M35 72H945 M35 258H945" stroke="#30455b"/>')
 for x,name,desc in ((182,'Peak memory','GB · lower is better'),(585,'Decode speed','tokens/s · higher is better')):
     label(x,109,name,21,weight=650)
     label(x,133,desc,16,'#aec2dc')
+for x,metric,accent in [(532,'peak_footprint','#59e2bc'),(935,'tokens_per_second','#f2bd80')]:
+    raw,packed = (median(r[metric] for r in runs if r['mode']==mode) for mode,_,_ in modes)
+    label(x,112,f'{packed/raw-1:+.2%}'.replace('-', '−'),24,accent,700,'end')
 for i,(k,name,col) in enumerate(modes):
     y=175+51*i
     label(35,y+5,name,20,col,650)

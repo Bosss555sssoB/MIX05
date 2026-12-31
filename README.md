@@ -4,7 +4,7 @@
 
 MIX05 runs **Qwen2.5-3B-Instruct** directly from compressed weights. Its Metal kernels reconstruct the original BF16 values as they multiply, so the model can generate text without unpacking the full checkpoint into memory.
 
-On an Apple M4, MIX05 reduced median peak memory from **6.25 GB to 4.06 GB**. The restored weights and all tested outputs matched bit for bit. The trade-off was slower decoding, from **9.64 to 7.05 tokens per second**.
+On an Apple M4, MIX05 reduced median peak memory by **35.04%**, from 6.245 GB to 4.057 GB. The restored weights and all tested outputs matched bit for bit. Decode throughput fell **26.85%**, from 9.64 to 7.05 tokens per second.
 
 [Quickstart](#quickstart) · [Benchmark](#benchmark) · [Other models](#other-models) · [Format specification](docs/format.md) · [Apache 2.0](LICENSE)
 
@@ -50,7 +50,7 @@ Each question starts a fresh context. The prompt, chat template and answer must 
 
 ![Qwen2.5-3B-Instruct on Apple M4. Peak physical memory fell 35.04% and decode throughput fell 26.85%.](docs/m4.svg)
 
-The chart compares MIX05 with the same model running on this project's uncompressed BF16 Metal engine. Across six paired runs, peak physical memory fell by **2.19 GB** at the median. MIX05 decoded faster in one of the six pairs. These measurements cover two short prompts on one Mac.
+We ran two short prompts on the same Mac, using the project's uncompressed BF16 Metal engine as the baseline. MIX05 saved **2.19 GB** at the median and used less memory in all six pairs. It decoded faster in one pair.
 
 All **202 generated token IDs and 36,464,640 FP32 logits** matched bit for bit in every run. You can audit the recorded results with the Python standard library, without downloading a model.
 
@@ -70,7 +70,7 @@ The full Metal text generator currently supports the pinned Qwen checkpoint. The
 | Run a local model in PyTorch | [PyTorch adapter](docs/torch.md) | Eligible BF16 linear layers |
 | Multiply a compressed matrix on the GPU | [Metal API](docs/matrix.md) | Supported BF16 matrix shapes |
 
-For example, to archive a local safetensors file with Python and NumPy, run
+With Python and NumPy installed, you can archive a local safetensors file and restore it byte for byte.
 
 ```sh
 python3 portable.py pack model.safetensors weights.stbf

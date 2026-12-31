@@ -10,6 +10,8 @@
 <text x="182" y="133" text-anchor="start" font-size="16" fill="#aec2dc" font-weight="500">GB · lower is better</text>
 <text x="585" y="109" text-anchor="start" font-size="21" fill="#edf5ff" font-weight="650">Decode speed</text>
 <text x="585" y="133" text-anchor="start" font-size="16" fill="#aec2dc" font-weight="500">tokens/s · higher is better</text>
+<text x="532" y="112" text-anchor="end" font-size="24" fill="#59e2bc" font-weight="700">−35.04%</text>
+<text x="935" y="112" text-anchor="end" font-size="24" fill="#f2bd80" font-weight="700">−26.85%</text>
 <text x="35" y="180" text-anchor="start" font-size="20" fill="#a8bad4" font-weight="650">Raw BF16</text>
 <rect x="182" y="165" width="265.000" height="15" rx="5" fill="#20364e"/>
 <rect x="182" y="165" width="236.433" height="15" rx="5" fill="#a8bad4"/>
