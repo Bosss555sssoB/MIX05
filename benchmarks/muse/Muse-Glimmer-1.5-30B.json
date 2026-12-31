@@ -1,0 +1,102 @@
+{
+  "model": "meta-models/Muse-Glimmer-1.5-30B",
+  "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "samples": [
+    {
+      "tensor": "lm_head.weight",
+      "row": 100960,
+      "offset": 1343979648,
+      "length": 1703936,
+      "digest": "3ba95bf54c7c881f18bbf1be7f5d6736035c0edc65226ed7fc930ad862a2a30b",
+      "file": "model-00001-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.1.mlp.gate_proj.weight",
+      "row": 9920,
+      "offset": 4055437928,
+      "length": 1703936,
+      "digest": "44d015ace803eee02a7fe8fd3236a1d6d67a195f3d33d42a06dba8c584c639df",
+      "file": "model-00002-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.5.mlp.gate_proj.weight",
+      "row": 9920,
+      "offset": 2769930264,
+      "length": 1703936,
+      "digest": "1588b87c46998f5c937e2e7e199e519674811aa8fc6bd85ac2ae196611596a16",
+      "file": "model-00003-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.12.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2788659088,
+      "length": 1703936,
+      "digest": "604801a6c4664319c5d9290128621327ffb50f7e10717e4289214b938440741e",
+      "file": "model-00004-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.15.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2522845096,
+      "length": 1703936,
+      "digest": "23a0dac06c156f9e5da024c34af811f72d77a318fcda568e3ad1b24fd2089b50",
+      "file": "model-00005-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.21.mlp.gate_proj.weight",
+      "row": 9920,
+      "offset": 2769930336,
+      "length": 1703936,
+      "digest": "55bc0b6e95a252d8a150357069fe662782edaedf1965be0270f06f15b334335c",
+      "file": "model-00006-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.26.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2788659112,
+      "length": 1703936,
+      "digest": "3e29213f9d29188cb53274fd478c08fa279c58fe6508aac968f4fd63eaa0c726",
+      "file": "model-00007-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.31.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2522845096,
+      "length": 1703936,
+      "digest": "5b2295787ba353ddb4a1d1e1aed5cacc0b5cb00eb8c064c5cb1753602fe3b551",
+      "file": "model-00008-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.37.mlp.gate_proj.weight",
+      "row": 9920,
+      "offset": 2769930336,
+      "length": 1703936,
+      "digest": "6e8490127135630e9b7eb5da272e38c1e7acdd4f2d4a0accff1ac4c54fa15c0c",
+      "file": "model-00009-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.42.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2788659112,
+      "length": 1703936,
+      "digest": "c9b1e0c0d7465bc7a6171bb05941ed6984231be4d5cf0c0cfe858e3f33964491",
+      "file": "model-00010-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.47.self_attn.k_proj.weight",
+      "row": 64,
+      "offset": 2522845096,
+      "length": 1703936,
+      "digest": "7170fea63d0a6e7465dfd2057bfe7c482b1babb2b06677ad912f200cf390c9ea",
+      "file": "model-00011-of-00012.safetensors"
+    },
+    {
+      "tensor": "model.language_model.layers.51.mlp.gate_proj.weight",
+      "row": 9920,
+      "offset": 834242328,
+      "length": 1703936,
+      "digest": "6d18260ed8d58764f3a4ca0d8cda16895075d29d0f0169cff8aeda7df5478566",
+      "file": "model-00012-of-00012.safetensors"
+    }
+  ]
+}

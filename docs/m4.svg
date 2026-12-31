@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 374" role="img" aria-labelledby="title detail">
+<title id="title">MIX05 on Apple M4</title>
+<desc id="detail">Peak physical memory and decode rates across six full runs of each format. MIX05 uses the least memory. G12 generates the most tokens per second.</desc>
+<rect width="980" height="374" rx="18" fill="#0c1a2c"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#edf5ff">
+<text x="35" y="47" text-anchor="start" font-size="26" fill="#edf5ff" font-weight="700">Qwen2.5-3B-Instruct</text>
+<text x="945" y="46" text-anchor="end" font-size="18" fill="#c7d6ee" font-weight="550">Apple M4   /   18 runs</text>
+<path d="M35 72H945 M35 305H945" stroke="#30455b"/>
+<text x="182" y="109" text-anchor="start" font-size="21" fill="#edf5ff" font-weight="650">Peak footprint</text>
+<text x="182" y="133" text-anchor="start" font-size="16" fill="#aec2dc" font-weight="500">GB · lower is better</text>
+<text x="585" y="109" text-anchor="start" font-size="21" fill="#edf5ff" font-weight="650">Decode speed</text>
+<text x="585" y="133" text-anchor="start" font-size="16" fill="#aec2dc" font-weight="500">tokens/s · higher is better</text>
+<text x="35" y="180" text-anchor="start" font-size="20" fill="#a8bad4" font-weight="650">Raw BF16</text>
+<rect x="182" y="165" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="182" y="165" width="236.433" height="15" rx="5" fill="#a8bad4"/>
+<text x="532" y="180" text-anchor="end" font-size="20" fill="#a8bad4" font-weight="650">6.245</text>
+<rect x="585" y="165" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="585" y="165" width="127.747" height="15" rx="5" fill="#a8bad4"/>
+<text x="935" y="180" text-anchor="end" font-size="20" fill="#a8bad4" font-weight="650">9.64</text>
+<text x="35" y="231" text-anchor="start" font-size="20" fill="#59e2bc" font-weight="650">MIX05</text>
+<rect x="182" y="216" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="182" y="216" width="153.595" height="15" rx="5" fill="#59e2bc"/>
+<text x="532" y="231" text-anchor="end" font-size="20" fill="#59e2bc" font-weight="650">4.057</text>
+<rect x="585" y="216" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="585" y="216" width="93.442" height="15" rx="5" fill="#59e2bc"/>
+<text x="935" y="231" text-anchor="end" font-size="20" fill="#59e2bc" font-weight="650">7.05</text>
+<text x="35" y="282" text-anchor="start" font-size="20" fill="#8daaff" font-weight="650">G12</text>
+<rect x="182" y="267" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="182" y="267" width="178.480" height="15" rx="5" fill="#8daaff"/>
+<text x="532" y="282" text-anchor="end" font-size="20" fill="#8daaff" font-weight="650">4.715</text>
+<rect x="585" y="267" width="265.000" height="15" rx="5" fill="#20364e"/>
+<rect x="585" y="267" width="134.591" height="15" rx="5" fill="#8daaff"/>
+<text x="935" y="282" text-anchor="end" font-size="20" fill="#8daaff" font-weight="650">10.16</text>
+<text x="35" y="346" text-anchor="start" font-size="18" fill="#bfd0e6" font-weight="500">Medians of 6 runs per format   ·   200 timed steps per run   ·   All 202 tokens matched</text>
+</g></svg>

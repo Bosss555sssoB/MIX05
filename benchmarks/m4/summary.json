@@ -1,0 +1,39 @@
+{
+  "plan": "8846804bacd7f58b54eee132c64d13b56eeb86f8a7f95cae26c0bafdc283e8ea",
+  "runs": "ee3202a2ad4b30ea098ab46c6e9457b8f8b8b9bbd31653fa6a175de7b03a32d9",
+  "cmp_count": 17,
+  "medians": {
+    "raw": {
+      "peak_footprint": 6245389328.0,
+      "peak_rss": 6198616064.0,
+      "tokens_per_second": 9.641285736747164,
+      "first_seconds": 3.973865313,
+      "load_and_sha_ns": 6955683229.0
+    },
+    "mix": {
+      "peak_footprint": 4057222636.0,
+      "peak_rss": 4015480832.0,
+      "tokens_per_second": 7.052255980385832,
+      "first_seconds": 4.7364262715,
+      "load_and_sha_ns": 3461815145.5
+    },
+    "q12": {
+      "peak_footprint": 4714573784.0,
+      "peak_rss": 4672266240.0,
+      "tokens_per_second": 10.15778110638118,
+      "first_seconds": 3.517928105,
+      "load_and_sha_ns": 4051140125.0
+    }
+  },
+  "savings": {
+    "peak_footprint": 0.3503651377168395,
+    "peak_rss": 0.3521972016752416
+  },
+  "wins": {
+    "raw": 1,
+    "q12": 0
+  },
+  "vs_raw": -0.2685357354873744,
+  "vs_g12": -0.3057286914801145,
+  "above_35_both_medians": true
+}
