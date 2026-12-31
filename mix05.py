@@ -52,7 +52,7 @@ def main():
             p.add_argument('--format',choices=['mix','q12','raw'],default='mix')
     sub.add_parser('fetch',help='download the four pinned files from Hugging Face')
     sub.add_parser('pack',help='compress original files locally into mix05.bfl')
-    sub.add_parser('g12',help='create the optional G12 speed control')
+    sub.add_parser('pack-reference',help='build the optional 12-bit benchmark archive with exact exceptions')
     p = sub.add_parser('verify',help='restore both shards one at a time and compare every byte')
     p.add_argument('--format',choices=['mix','q12'],default='mix')
     sub.add_parser('restore',help='write the exact two original shards').add_argument('destination',type=Path)
@@ -96,9 +96,9 @@ def main():
             restore(root,mode=getattr(args,'format','mix'))
         if action == 'restore':
             restore(root,args.destination)
-    if action == 'g12':
+    if action == 'pack-reference':
         from codec.inputs import encode_g12
-        print('G12 verified',encode_g12(root))
+        print('Benchmark archive verified',encode_g12(root))
     if action == 'demo':
         # Drop encoder dependencies and scratch memory before loading the model.
         cmd = [sys.executable,'-B',str(BASE/'mix05.py'),'--model-dir',str(root),
@@ -117,7 +117,7 @@ def main():
             raise ValueError('Inconsistent benchmark protocol')
         for f in [*PLAN['shards'],'mix05.bfl','q12.bfl','config.json']:
             if not (root/f).is_file():
-                raise FileNotFoundError(f'Missing {f}. Run fetch, pack and g12 first.')
+                raise FileNotFoundError(f'Missing {f}. Run fetch, pack and pack-reference first.')
         build()
         trials(root,args.out.resolve())
         report(args.out)

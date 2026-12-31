@@ -132,18 +132,22 @@ def report(directory):
     data = inspect(directory)
     print(f"{data['device']} · 18 accepted processes · {data['rejected']} residency exclusions")
     print("Match recorded for all 36,464,640 FP32 logits per process and all 202 generated tokens.")
-    print("Round    Footprint      RSS        BF16   MIX05     G12   (tokens/s)")
+    labels = {'raw':'BF16', 'mix':'MIX05', 'q12':'12-bit reference'}
+    print("The 12-bit reference stores exceptions separately for exact reconstruction.")
+    print("Round   Peak savings    RSS saved    BF16   MIX05  12-bit   (tokens/s)")
     for i,physical,rss,raw,mix,q12 in data['rows']:
         print(f"{i:>3}      {physical:8.4f}%   {rss:8.4f}%    {raw:6.2f}  {mix:6.2f}  {q12:6.2f}")
     print('Reduction from median peaks')
     for key,v in data['saved'].items():
         print(f'  {key} {100*v:.4f}%')
     for key,v in data['rates'].items():
-        print(f"Median throughput change vs {key} {v:+.2%} ({data['wins'][key]}/6 at least as fast)")
+        print(f"Median throughput change vs {labels[key]} {v:+.2%} ({data['wins'][key]}/6 at least as fast)")
     print("Both memory medians strictly above 35% savings",data['memory'])
-    print("Joint memory and speed target including G12",data['full'])
+    print("Joint memory and speed target met against both baselines",data['full'])
 
 
+    if (Path(directory)/'interactive-excluded.jsonl').exists():
+        print('Interactive series excluded. One BF16 run failed a residency check.')
     for filename, title in [('chat.jsonl','Single prompt'),('interactive.jsonl','Interactive mode')]:
         chat = Path(directory)/filename
         if not chat.exists():
@@ -151,7 +155,8 @@ def report(directory):
         med = inspect_chat(chat)
         print(title,"· 9 processes · one fixed English prompt")
         for mode, metrics in med.items():
-            print(mode, metrics)
+            print(f"  {labels[mode]:<16}  {metrics['peak_footprint']/1e9:.3f} GB peak  "
+                  f"{metrics['tokens_per_second']:.2f} tokens/s  {metrics['wall_seconds']:.2f} s total")
         for key in METRICS[:3]:
             print(f"Chat {key} change vs raw {med['mix'][key]/med['raw'][key]-1:+.4%}")
 

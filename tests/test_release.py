@@ -172,15 +172,24 @@ class Release(unittest.TestCase):
                 mix05.main()
             self.assertEqual(chat.call_args.args[2:],(question,16,'mix',False))
 
-    @unittest.skipUnless((ROOT/'benchmarks/m4/interactive.jsonl').is_file(), 'optional chat recording')
-    def test_interactive_log(self):
+    def test_interactive_exclusion(self):
+        from report import inspect_chat
+        path = ROOT/'benchmarks/m4/interactive-excluded.jsonl'
+        rows = [json.loads(row) for row in path.read_text().splitlines()]
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(len({r['stdout_sha256'] for r in rows}), 1)
+        self.assertEqual([(r['round'],r['mode']) for r in rows if not r['resident']], [(2,'raw')])
+        with self.assertRaisesRegex(ValueError, 'residency failed'):
+            inspect_chat(path)
+
+    def test_single_prompt_log(self):
         from report import inspect_chat
         root = ROOT/'benchmarks/m4'
-        med = inspect_chat(root/'interactive.jsonl')
+        med = inspect_chat(root/'chat.jsonl')
         self.assertEqual(set(med),{'raw','mix','q12'})
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)/'bad.jsonl'
-            rows = (root/'interactive.jsonl').read_text().splitlines()
+            rows = (root/'chat.jsonl').read_text().splitlines()
             first = json.loads(rows[0])
             first['resident_checks'][0] -= 16384
             rows[0] = json.dumps(first)
